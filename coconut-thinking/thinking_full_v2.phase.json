@@ -1,0 +1,19 @@
+{
+  "phase_name": "thinking_full",
+  "wallclock_train_s": 588.0162842795253,
+  "steps_completed": 2290,
+  "iterations_target": 50000,
+  "stopped_early": true,
+  "train_batch_tokens": 786432,
+  "train_seq_len": 2048,
+  "train_tokens_seen": 1800929280,
+  "vocab_size": 8192,
+  "num_layers": 11,
+  "embedding_dim": 512,
+  "model_dim": 512,
+  "model_params_total": 36992600,
+  "model_params_trainable": 36992600,
+  "freeze_first_layers": 0,
+  "load_from": "",
+  "peak_mem_alloc_mb": 73296
+}

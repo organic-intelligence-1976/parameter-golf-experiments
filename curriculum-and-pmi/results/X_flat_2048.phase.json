@@ -1,0 +1,19 @@
+{
+  "phase_name": "flat",
+  "wallclock_train_s": 595.0032163686119,
+  "steps_completed": 14671,
+  "iterations_target": 50000,
+  "stopped_early": true,
+  "train_batch_tokens": 16384,
+  "train_seq_len": 2048,
+  "train_tokens_seen": 240369664,
+  "vocab_size": 1024,
+  "num_layers": 11,
+  "embedding_dim": 512,
+  "model_dim": 512,
+  "model_params_total": 32273496,
+  "model_params_trainable": 32273496,
+  "freeze_first_layers": 0,
+  "load_from": "",
+  "peak_mem_alloc_mb": 1396
+}

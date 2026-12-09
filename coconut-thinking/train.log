@@ -1,0 +1,224 @@
+W0430 01:45:44.804000 165843 torch/distributed/run.py:766] 
+W0430 01:45:44.804000 165843 torch/distributed/run.py:766] *****************************************
+W0430 01:45:44.804000 165843 torch/distributed/run.py:766] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0430 01:45:44.804000 165843 torch/distributed/run.py:766] *****************************************
+Hyperparameters:
+  adam_eps: 1e-08
+  adam_wd: 0.02
+  beta1: 0.9
+  beta2: 0.95
+  compressor: brotli
+  data_dir: ./data/
+  datasets_dir: ./data/datasets/fineweb10B_sp8192
+  distributed: True
+  ema_decay: 0.997
+  embed_bits: 8
+  embed_clip_sigmas: 20.0
+  embed_lr: 0.6
+  embed_wd: 0.085
+  embedding_dim: 512
+  enable_looping_at: 0.5
+  eval_seq_len: 2048
+  eval_stride: 64
+  fast_eval_mode: True
+  freeze_first_layers: 0
+  freeze_tok_emb: False
+  gptq_calibration_batches: 64
+  gptq_reserve_seconds: 12.0
+  grad_accum_steps: 1
+  grad_clip_norm: 0.3
+  head_lr: 0.008
+  is_main_process: True
+  iterations: 50000
+  ln_scale: True
+  load_from: 
+  local_rank: 0
+  logfile: logs/thinking_full_v2.txt
+  logit_softcap: 30.0
+  loop_end: 5
+  loop_start: 4
+  matrix_bits: 6
+  matrix_clip_sigmas: 12.85
+  matrix_lr: 0.02
+  max_wallclock_seconds: 600.0
+  min_lr: 0.0
+  mlp_mult: 4.0
+  model_dim: 512
+  model_path: final_model.pt
+  muon_backend_steps: 5
+  muon_beta2: 0.95
+  muon_momentum: 0.99
+  muon_momentum_warmup_start: 0.92
+  muon_momentum_warmup_steps: 1500
+  muon_row_normalize: True
+  muon_wd: 0.085
+  new_block_init: zero
+  num_heads: 8
+  num_kv_heads: 4
+  num_layers: 11
+  num_loops: 2
+  num_thoughts: 1
+  parallel_residual_start: 99
+  phase_name: thinking_full
+  phase_record_path: ./results/thinking_full_v2.phase.json
+  pmi_factors_path: 
+  pmi_init: False
+  qk_gain_init: 4.0
+  quantized_model_path: final_model.int6.ptz
+  rank: 0
+  rope_base: 10000.0
+  rope_dims: 16
+  rope_train_seq_len: 2048
+  run_id: thinking_full_v2
+  save_to: 
+  scalar_lr: 0.02
+  seed: 1337
+  skip_final_serialize: False
+  skip_gates_enabled: True
+  sliding_window_enabled: False
+  thought_feedback: rmsnorm
+  thought_loss_weight: 1.0
+  tie_embeddings: True
+  tied_embed_init_std: 0.005
+  tied_embed_lr: 0.03
+  tokenizer_path: ./data/tokenizers/fineweb_8192_bpe.model
+  train_batch_tokens: 786432
+  train_files: ./data/datasets/fineweb10B_sp8192/fineweb_train_*.bin
+  train_log_every: 500
+  train_seq_len: 2048
+  val_batch_tokens: 65536
+  val_files: ./data/datasets/fineweb10B_sp8192/fineweb_val_*.bin
+  val_loss_every: 500
+  vocab_size: 8192
+  warmdown_frac: 0.667
+  warmup_steps: 20
+  world_size: 8
+  xsa_last_n: 11
+train_shards: 4
+val_tokens: 40540160
+model_params:36992600 (trainable:36992600)
+gptq:reserving 12s, effective=588000ms
+warmup_step: 1/20
+warmup_step: 2/20
+warmup_step: 3/20
+warmup_step: 4/20
+warmup_step: 5/20
+warmup_step: 6/20
+warmup_step: 10/20
+warmup_step: 20/20
+loop_warmup:enabled encoder:[0, 1, 2, 3, 4, 5, 4] decoder:[5, 4, 5, 6, 7, 8, 9, 10]
+loop_warmup_step: 1/20
+loop_warmup_step: 2/20
+loop_warmup_step: 3/20
+loop_warmup_step: 4/20
+loop_warmup_step: 5/20
+loop_warmup_step: 6/20
+loop_warmup_step: 10/20
+loop_warmup_step: 20/20
+0/50000 val_loss: 9.0090 (±0.0003) val_bpb: 3.4877 (±0.0001)
+1/50000 train_loss: 17.9658 train_time: 0.1m tok/s: 181387
+2/50000 train_loss: 26.7886 train_time: 0.1m tok/s: 344845
+3/50000 train_loss: 26.8479 train_time: 0.1m tok/s: 492890
+4/50000 train_loss: 25.1292 train_time: 0.1m tok/s: 627667
+5/50000 train_loss: 23.0910 train_time: 0.1m tok/s: 750947
+500/50000 train_loss: 10.7022 train_time: 1.9m tok/s: 3425667
+500/50000 val_loss: 5.5020 (±0.0051) val_bpb: 2.1300 (±0.0020)
+1000/50000 train_loss: 10.0605 train_time: 3.7m tok/s: 3496640
+1000/50000 val_loss: 5.1368 (±0.0060) val_bpb: 1.9886 (±0.0023)
+layer_loop:enabled step:1315 frac:0.500 encoder:[0, 1, 2, 3, 4, 5, 4] decoder:[5, 4, 5, 6, 7, 8, 9, 10]
+1500/50000 train_loss: 10.1521 train_time: 5.8m tok/s: 3375371
+1500/50000 val_loss: 4.8232 (±0.0080) val_bpb: 1.8672 (±0.0031)
+2000/50000 train_loss: 8.7858 train_time: 8.4m tok/s: 3131056
+2000/50000 val_loss: 4.4559 (±0.0080) val_bpb: 1.7250 (±0.0031)
+2290/50000 val_loss: 4.2851 (±0.0080) val_bpb: 1.6589 (±0.0031)
+stopping_early: wallclock_cap train_time: 588016ms step: 2290/50000
+peak memory allocated: 73296 MiB reserved: 74066 MiB
+ema:applying EMA weights
+[phase] wrote resource record to ./results/thinking_full_v2.phase.json
+Serialized model: 139625091 bytes
+Code size: 81547 bytes
+GPTQ:collecting Hessians from calibration data...
+GPTQ:collected 71 Hessians in 27.4s
+Quantized weights:
+  gptq (int6): aggregator.k_proj.weight, aggregator.out_proj.weight, aggregator.q_proj.weight, aggregator.v_proj.weight, blocks.attn.c_k.weight, blocks.attn.c_q.weight, blocks.attn.c_v.weight, blocks.attn.proj.weight, blocks.mlp.fc.weight, blocks.mlp.proj.weight
+  gptq (int8): tok_emb.weight
+  passthrough (float16): aggregator.out_proj.bias, blocks.attn.q_gain, blocks.attn_scale, blocks.mlp_scale, blocks.resid_mix, skip_gates, skip_weights
+Serialized model quantized+brotli: 16327416 bytes
+Total submission size quantized+brotli: 16408963 bytes
+quantized_smallval val_loss:4.283603 (±0.00797) val_bpb:1.658316 (±0.00309) eval_time:20055ms
+iB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA H100 80GB HBM3          On  |   00000000:BB:00.0 Off |                    0 |
+| N/A   31C    P0            148W /  700W |    1502MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA H100 80GB HBM3          On  |   00000000:CB:00.0 Off |                    0 |
+| N/A   34C    P0            149W /  700W |    1502MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA H100 80GB HBM3          On  |   00000000:DB:00.0 Off |                    0 |
+| N/A   30C    P0            143W /  700W |    1502MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
++-----------------------------------------------------------------------------------------+
+
+====================================================================================================
+train_shards: 4
+val_tokens: 40540160
+model_params:36992600 (trainable:36992600)
+gptq:reserving 12s, effective=588000ms
+warmup_step: 1/20
+warmup_step: 2/20
+warmup_step: 3/20
+warmup_step: 4/20
+warmup_step: 5/20
+warmup_step: 6/20
+warmup_step: 10/20
+warmup_step: 20/20
+loop_warmup:enabled encoder:[0, 1, 2, 3, 4, 5, 4] decoder:[5, 4, 5, 6, 7, 8, 9, 10]
+loop_warmup_step: 1/20
+loop_warmup_step: 2/20
+loop_warmup_step: 3/20
+loop_warmup_step: 4/20
+loop_warmup_step: 5/20
+loop_warmup_step: 6/20
+loop_warmup_step: 10/20
+loop_warmup_step: 20/20
+0/50000 val_loss: 9.0090 (±0.0003) val_bpb: 3.4877 (±0.0001)
+1/50000 train_loss: 17.9658 train_time: 0.1m tok/s: 181387
+2/50000 train_loss: 26.7886 train_time: 0.1m tok/s: 344845
+3/50000 train_loss: 26.8479 train_time: 0.1m tok/s: 492890
+4/50000 train_loss: 25.1292 train_time: 0.1m tok/s: 627667
+5/50000 train_loss: 23.0910 train_time: 0.1m tok/s: 750947
+500/50000 train_loss: 10.7022 train_time: 1.9m tok/s: 3425667
+500/50000 val_loss: 5.5020 (±0.0051) val_bpb: 2.1300 (±0.0020)
+1000/50000 train_loss: 10.0605 train_time: 3.7m tok/s: 3496640
+1000/50000 val_loss: 5.1368 (±0.0060) val_bpb: 1.9886 (±0.0023)
+layer_loop:enabled step:1315 frac:0.500 encoder:[0, 1, 2, 3, 4, 5, 4] decoder:[5, 4, 5, 6, 7, 8, 9, 10]
+1500/50000 train_loss: 10.1521 train_time: 5.8m tok/s: 3375371
+1500/50000 val_loss: 4.8232 (±0.0080) val_bpb: 1.8672 (±0.0031)
+2000/50000 train_loss: 8.7858 train_time: 8.4m tok/s: 3131056
+2000/50000 val_loss: 4.4559 (±0.0080) val_bpb: 1.7250 (±0.0031)
+2290/50000 val_loss: 4.2851 (±0.0080) val_bpb: 1.6589 (±0.0031)
+stopping_early: wallclock_cap train_time: 588016ms step: 2290/50000
+peak memory allocated: 73296 MiB reserved: 74066 MiB
+ema:applying EMA weights
+[phase] wrote resource record to ./results/thinking_full_v2.phase.json
+Serialized model: 139625091 bytes
+Code size: 81547 bytes
+GPTQ:collecting Hessians from calibration data...
+GPTQ:collected 71 Hessians in 27.4s
+Quantized weights:
+  gptq (int6): aggregator.k_proj.weight, aggregator.out_proj.weight, aggregator.q_proj.weight, aggregator.v_proj.weight, blocks.attn.c_k.weight, blocks.attn.c_q.weight, blocks.attn.c_v.weight, blocks.attn.proj.weight, blocks.mlp.fc.weight, blocks.mlp.proj.weight
+  gptq (int8): tok_emb.weight
+  passthrough (float16): aggregator.out_proj.bias, blocks.attn.q_gain, blocks.attn_scale, blocks.mlp_scale, blocks.resid_mix, skip_gates, skip_weights
+Serialized model quantized+brotli: 16327416 bytes
+Total submission size quantized+brotli: 16408963 bytes
+quantized_smallval val_loss:4.283603 (±0.00797) val_bpb:1.658316 (±0.00309) eval_time:20055ms

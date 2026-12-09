@@ -1,0 +1,19 @@
+{
+  "phase_name": "modA_candidate",
+  "wallclock_train_s": 588.1841353140771,
+  "steps_completed": 2004,
+  "iterations_target": 50000,
+  "stopped_early": true,
+  "train_batch_tokens": 786432,
+  "train_seq_len": 2048,
+  "train_tokens_seen": 1576009728,
+  "vocab_size": 8192,
+  "num_layers": 11,
+  "embedding_dim": 64,
+  "model_dim": 512,
+  "model_params_total": 32339032,
+  "model_params_trainable": 32339032,
+  "freeze_first_layers": 0,
+  "load_from": "",
+  "peak_mem_alloc_mb": 43517
+}

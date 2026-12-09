@@ -1,0 +1,209 @@
+W0429 08:34:44.435000 138095072850560 torch/distributed/run.py:779] 
+W0429 08:34:44.435000 138095072850560 torch/distributed/run.py:779] *****************************************
+W0429 08:34:44.435000 138095072850560 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0429 08:34:44.435000 138095072850560 torch/distributed/run.py:779] *****************************************
+Hyperparameters:
+  adam_eps: 1e-08
+  adam_wd: 0.02
+  beta1: 0.9
+  beta2: 0.95
+  compressor: brotli
+  data_dir: ./data/
+  datasets_dir: ./data/datasets/fineweb10B_sp1024
+  distributed: True
+  ema_decay: 0.997
+  embed_bits: 8
+  embed_clip_sigmas: 20.0
+  embed_lr: 0.6
+  embed_wd: 0.085
+  embedding_dim: 512
+  enable_looping_at: 2.0
+  eval_seq_len: 2048
+  eval_stride: 64
+  fast_eval_mode: True
+  freeze_first_layers: 0
+  freeze_tok_emb: False
+  gptq_calibration_batches: 64
+  gptq_reserve_seconds: 1.0
+  grad_accum_steps: 1
+  grad_clip_norm: 0.3
+  head_lr: 0.008
+  is_main_process: True
+  iterations: 50000
+  ln_scale: True
+  load_from: 
+  local_rank: 0
+  logfile: logs/Y512_curriculum__phase0.txt
+  logit_softcap: 30.0
+  loop_end: 5
+  loop_start: 4
+  matrix_bits: 6
+  matrix_clip_sigmas: 12.85
+  matrix_lr: 0.02
+  max_wallclock_seconds: 300.0
+  min_lr: 0.0
+  mlp_mult: 4.0
+  model_dim: 512
+  model_path: final_model.pt
+  muon_backend_steps: 5
+  muon_beta2: 0.95
+  muon_momentum: 0.99
+  muon_momentum_warmup_start: 0.92
+  muon_momentum_warmup_steps: 1500
+  muon_row_normalize: True
+  muon_wd: 0.085
+  new_block_init: zero
+  num_heads: 8
+  num_kv_heads: 4
+  num_layers: 11
+  num_loops: 2
+  parallel_residual_start: 99
+  phase_name: phase0
+  phase_record_path: /workspace/parameter-golf/results/Y512_curriculum__phase0.phase.json
+  pmi_factors_path: 
+  pmi_init: False
+  qk_gain_init: 5.0
+  quantized_model_path: final_model.int6.ptz
+  rank: 0
+  rope_base: 10000.0
+  rope_dims: 16
+  rope_train_seq_len: 2048
+  run_id: Y512_curriculum__phase0
+  save_to: /workspace/parameter-golf/checkpoints/Y512_curriculum__phase0_state.pt
+  scalar_lr: 0.02
+  seed: 1337
+  skip_final_serialize: True
+  skip_gates_enabled: True
+  sliding_window_enabled: False
+  tie_embeddings: True
+  tied_embed_init_std: 0.005
+  tied_embed_lr: 0.03
+  tokenizer_path: ./data/tokenizers/fineweb_1024_bpe.model
+  train_batch_tokens: 16384
+  train_files: ./data/datasets/fineweb10B_sp1024/fineweb_train_*.bin
+  train_log_every: 500
+  train_seq_len: 512
+  val_batch_tokens: 32768
+  val_files: ./data/datasets/fineweb10B_sp1024/fineweb_val_*.bin
+  val_loss_every: 250
+  vocab_size: 1024
+  warmdown_frac: 0.667
+  warmup_steps: 20
+  world_size: 8
+  xsa_last_n: 11
+train_shards: 1
+val_tokens: 62021632
+model_params:32273496 (trainable:32273496)
+gptq:reserving 1s, effective=299000ms
+warmup_step: 1/20
+warmup_step: 2/20
+warmup_step: 3/20
+warmup_step: 4/20
+warmup_step: 5/20
+warmup_step: 6/20
+warmup_step: 10/20
+warmup_step: 20/20
+loop_warmup:enabled encoder:[0, 1, 2, 3, 4, 5, 4] decoder:[5, 4, 5, 6, 7, 8, 9, 10]
+loop_warmup_step: 1/20
+loop_warmup_step: 2/20
+loop_warmup_step: 3/20
+loop_warmup_step: 4/20
+loop_warmup_step: 5/20
+loop_warmup_step: 6/20
+loop_warmup_step: 10/20
+loop_warmup_step: 20/20
+0/50000 val_loss: 6.9303 (±0.0001) val_bpb: 4.1045 (±0.0001)
+1/50000 train_loss: 6.9453 train_time: 0.5m tok/s: 544
+2/50000 train_loss: 12.6460 train_time: 1.0m tok/s: 545
+3/50000 train_loss: 11.3012 train_time: 1.0m tok/s: 817
+4/50000 train_loss: 8.9781 train_time: 1.0m tok/s: 1089
+5/50000 train_loss: 7.1666 train_time: 1.0m tok/s: 1361
+250/50000 val_loss: 3.4839 (±0.0038) val_bpb: 2.0634 (±0.0022)
+500/50000 train_loss: 3.1547 train_time: 2.3m tok/s: 58560
+500/50000 val_loss: 3.0898 (±0.0044) val_bpb: 1.8300 (±0.0026)
+750/50000 val_loss: 2.9030 (±0.0045) val_bpb: 1.7193 (±0.0027)
+1000/50000 train_loss: 2.5135 train_time: 4.7m tok/s: 57632
+1000/50000 val_loss: 2.7550 (±0.0046) val_bpb: 1.6317 (±0.0027)
+1001/50000 val_loss: 2.7552 (±0.0046) val_bpb: 1.6318 (±0.0027)
+stopping_early: wallclock_cap train_time: 316654ms step: 1001/50000
+peak memory allocated: 1272 MiB reserved: 1382 MiB
+ema:applying EMA weights
+[phase] saving state_dict to /workspace/parameter-golf/checkpoints/Y512_curriculum__phase0_state.pt
+[phase] saved state_dict (122 MiB)
+[phase] wrote resource record to /workspace/parameter-golf/results/Y512_curriculum__phase0.phase.json
+[phase] SKIP_FINAL_SERIALIZE=1 -- skipping GPTQ/serialize/post-quant eval
+                   0 |
+| N/A   32C    P0            121W /  700W |    4384MiB /  81559MiB |      2%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA H100 80GB HBM3          On  |   00000000:5D:00.0 Off |                    0 |
+| N/A   36C    P0            120W /  700W |    4384MiB /  81559MiB |      2%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   4  NVIDIA H100 80GB HBM3          On  |   00000000:9B:00.0 Off |                    0 |
+| N/A   37C    P0            120W /  700W |    4384MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   5  NVIDIA H100 80GB HBM3          On  |   00000000:BB:00.0 Off |                    0 |
+| N/A   34C    P0            116W /  700W |    4384MiB /  81559MiB |     17%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   6  NVIDIA H100 80GB HBM3          On  |   00000000:CB:00.0 Off |                    0 |
+| N/A   38C    P0            121W /  700W |    4384MiB /  81559MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   7  NVIDIA H100 80GB HBM3          On  |   00000000:DB:00.0 Off |                    0 |
+| N/A   34C    P0            117W /  700W |    4144MiB /  81559MiB |     14%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+====================================================================================================
+train_shards: 1
+val_tokens: 62021632
+model_params:32273496 (trainable:32273496)
+gptq:reserving 1s, effective=299000ms
+warmup_step: 1/20
+warmup_step: 2/20
+warmup_step: 3/20
+warmup_step: 4/20
+warmup_step: 5/20
+warmup_step: 6/20
+warmup_step: 10/20
+warmup_step: 20/20
+loop_warmup:enabled encoder:[0, 1, 2, 3, 4, 5, 4] decoder:[5, 4, 5, 6, 7, 8, 9, 10]
+loop_warmup_step: 1/20
+loop_warmup_step: 2/20
+loop_warmup_step: 3/20
+loop_warmup_step: 4/20
+loop_warmup_step: 5/20
+loop_warmup_step: 6/20
+loop_warmup_step: 10/20
+loop_warmup_step: 20/20
+0/50000 val_loss: 6.9303 (±0.0001) val_bpb: 4.1045 (±0.0001)
+1/50000 train_loss: 6.9453 train_time: 0.5m tok/s: 544
+2/50000 train_loss: 12.6460 train_time: 1.0m tok/s: 545
+3/50000 train_loss: 11.3012 train_time: 1.0m tok/s: 817
+4/50000 train_loss: 8.9781 train_time: 1.0m tok/s: 1089
+5/50000 train_loss: 7.1666 train_time: 1.0m tok/s: 1361
+250/50000 val_loss: 3.4839 (±0.0038) val_bpb: 2.0634 (±0.0022)
+500/50000 train_loss: 3.1547 train_time: 2.3m tok/s: 58560
+500/50000 val_loss: 3.0898 (±0.0044) val_bpb: 1.8300 (±0.0026)
+750/50000 val_loss: 2.9030 (±0.0045) val_bpb: 1.7193 (±0.0027)
+1000/50000 train_loss: 2.5135 train_time: 4.7m tok/s: 57632
+1000/50000 val_loss: 2.7550 (±0.0046) val_bpb: 1.6317 (±0.0027)
+1001/50000 val_loss: 2.7552 (±0.0046) val_bpb: 1.6318 (±0.0027)
+stopping_early: wallclock_cap train_time: 316654ms step: 1001/50000
+peak memory allocated: 1272 MiB reserved: 1382 MiB
+ema:applying EMA weights
+[phase] saving state_dict to /workspace/parameter-golf/checkpoints/Y512_curriculum__phase0_state.pt
+[phase] saved state_dict (122 MiB)
+[phase] wrote resource record to /workspace/parameter-golf/results/Y512_curriculum__phase0.phase.json
+[phase] SKIP_FINAL_SERIALIZE=1 -- skipping GPTQ/serialize/post-quant eval

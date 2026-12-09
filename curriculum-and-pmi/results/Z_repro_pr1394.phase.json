@@ -1,0 +1,19 @@
+{
+  "phase_name": "repro",
+  "wallclock_train_s": 587.9764518328011,
+  "steps_completed": 1805,
+  "iterations_target": 50000,
+  "stopped_early": true,
+  "train_batch_tokens": 786432,
+  "train_seq_len": 2048,
+  "train_tokens_seen": 1419509760,
+  "vocab_size": 8192,
+  "num_layers": 11,
+  "embedding_dim": 512,
+  "model_dim": 512,
+  "model_params_total": 35943512,
+  "model_params_trainable": 35943512,
+  "freeze_first_layers": 0,
+  "load_from": "",
+  "peak_mem_alloc_mb": 48322
+}

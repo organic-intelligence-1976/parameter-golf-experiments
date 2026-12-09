@@ -1,0 +1,241 @@
+W0429 07:30:57.495000 126348461818496 torch/distributed/run.py:779] 
+W0429 07:30:57.495000 126348461818496 torch/distributed/run.py:779] *****************************************
+W0429 07:30:57.495000 126348461818496 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0429 07:30:57.495000 126348461818496 torch/distributed/run.py:779] *****************************************
+Hyperparameters:
+  adam_eps: 1e-08
+  adam_wd: 0.02
+  beta1: 0.9
+  beta2: 0.95
+  compressor: brotli
+  data_dir: ./data/
+  datasets_dir: ./data/datasets/fineweb10B_sp1024
+  distributed: True
+  ema_decay: 0.997
+  embed_bits: 8
+  embed_clip_sigmas: 20.0
+  embed_lr: 0.6
+  embed_wd: 0.085
+  embedding_dim: 512
+  enable_looping_at: 0.5
+  eval_seq_len: 2048
+  eval_stride: 64
+  fast_eval_mode: True
+  freeze_first_layers: 0
+  freeze_tok_emb: False
+  gptq_calibration_batches: 64
+  gptq_reserve_seconds: 5.0
+  grad_accum_steps: 1
+  grad_clip_norm: 0.3
+  head_lr: 0.008
+  is_main_process: True
+  iterations: 50000
+  ln_scale: True
+  load_from: 
+  local_rank: 0
+  logfile: logs/X_flat_2048.txt
+  logit_softcap: 30.0
+  loop_end: 5
+  loop_start: 4
+  matrix_bits: 6
+  matrix_clip_sigmas: 12.85
+  matrix_lr: 0.02
+  max_wallclock_seconds: 600.0
+  min_lr: 0.0
+  mlp_mult: 4.0
+  model_dim: 512
+  model_path: final_model.pt
+  muon_backend_steps: 5
+  muon_beta2: 0.95
+  muon_momentum: 0.99
+  muon_momentum_warmup_start: 0.92
+  muon_momentum_warmup_steps: 1500
+  muon_row_normalize: True
+  muon_wd: 0.085
+  new_block_init: zero
+  num_heads: 8
+  num_kv_heads: 4
+  num_layers: 11
+  num_loops: 2
+  parallel_residual_start: 99
+  phase_name: flat
+  phase_record_path: /workspace/parameter-golf/results/X_flat_2048.phase.json
+  pmi_factors_path: 
+  pmi_init: False
+  qk_gain_init: 5.0
+  quantized_model_path: final_model.int6.ptz
+  rank: 0
+  rope_base: 10000.0
+  rope_dims: 16
+  rope_train_seq_len: 2048
+  run_id: X_flat_2048
+  save_to: 
+  scalar_lr: 0.02
+  seed: 1337
+  skip_final_serialize: False
+  skip_gates_enabled: True
+  sliding_window_enabled: False
+  tie_embeddings: True
+  tied_embed_init_std: 0.005
+  tied_embed_lr: 0.03
+  tokenizer_path: ./data/tokenizers/fineweb_1024_bpe.model
+  train_batch_tokens: 16384
+  train_files: ./data/datasets/fineweb10B_sp1024/fineweb_train_*.bin
+  train_log_every: 500
+  train_seq_len: 2048
+  val_batch_tokens: 32768
+  val_files: ./data/datasets/fineweb10B_sp1024/fineweb_val_*.bin
+  val_loss_every: 250
+  vocab_size: 1024
+  warmdown_frac: 0.667
+  warmup_steps: 20
+  world_size: 8
+  xsa_last_n: 11
+train_shards: 1
+val_tokens: 62021632
+model_params:32273496 (trainable:32273496)
+gptq:reserving 5s, effective=595000ms
+warmup_step: 1/20
+warmup_step: 2/20
+warmup_step: 3/20
+warmup_step: 4/20
+warmup_step: 5/20
+warmup_step: 6/20
+warmup_step: 10/20
+warmup_step: 20/20
+loop_warmup:enabled encoder:[0, 1, 2, 3, 4, 5, 4] decoder:[5, 4, 5, 6, 7, 8, 9, 10]
+loop_warmup_step: 1/20
+loop_warmup_step: 2/20
+loop_warmup_step: 3/20
+loop_warmup_step: 4/20
+loop_warmup_step: 5/20
+loop_warmup_step: 6/20
+loop_warmup_step: 10/20
+loop_warmup_step: 20/20
+0/50000 val_loss: 6.9303 (±0.0001) val_bpb: 4.1045 (±0.0001)
+1/50000 train_loss: 6.9320 train_time: 0.0m tok/s: 253607
+2/50000 train_loss: 12.8499 train_time: 0.0m tok/s: 285968
+3/50000 train_loss: 11.4847 train_time: 0.0m tok/s: 336698
+4/50000 train_loss: 8.8291 train_time: 0.0m tok/s: 378477
+5/50000 train_loss: 7.7282 train_time: 0.0m tok/s: 408840
+250/50000 val_loss: 3.5769 (±0.0040) val_bpb: 2.1185 (±0.0023)
+500/50000 train_loss: 2.7463 train_time: 0.3m tok/s: 415232
+500/50000 val_loss: 3.0173 (±0.0045) val_bpb: 1.7870 (±0.0026)
+750/50000 val_loss: 2.9156 (±0.0046) val_bpb: 1.7268 (±0.0027)
+1000/50000 train_loss: 2.8776 train_time: 0.7m tok/s: 407364
+1000/50000 val_loss: 2.8696 (±0.0047) val_bpb: 1.6995 (±0.0028)
+1250/50000 val_loss: 2.8425 (±0.0047) val_bpb: 1.6835 (±0.0028)
+1500/50000 train_loss: 2.8726 train_time: 1.0m tok/s: 406174
+1500/50000 val_loss: 2.8252 (±0.0046) val_bpb: 1.6732 (±0.0027)
+1750/50000 val_loss: 2.7861 (±0.0047) val_bpb: 1.6501 (±0.0028)
+2000/50000 train_loss: 2.8471 train_time: 1.4m tok/s: 403202
+2000/50000 val_loss: 2.7538 (±0.0047) val_bpb: 1.6310 (±0.0028)
+2250/50000 val_loss: 2.7363 (±0.0046) val_bpb: 1.6206 (±0.0027)
+2500/50000 train_loss: 2.6491 train_time: 1.7m tok/s: 404564
+2500/50000 val_loss: 2.7261 (±0.0047) val_bpb: 1.6146 (±0.0028)
+2750/50000 val_loss: 2.7195 (±0.0047) val_bpb: 1.6106 (±0.0028)
+3000/50000 train_loss: 3.1247 train_time: 2.0m tok/s: 404993
+3000/50000 val_loss: 2.7103 (±0.0046) val_bpb: 1.6052 (±0.0028)
+3250/50000 val_loss: 2.7035 (±0.0047) val_bpb: 1.6012 (±0.0028)
+3500/50000 train_loss: 2.5542 train_time: 2.4m tok/s: 406220
+3500/50000 val_loss: 2.7043 (±0.0047) val_bpb: 1.6016 (±0.0028)
+3750/50000 val_loss: 2.7003 (±0.0047) val_bpb: 1.5993 (±0.0028)
+4000/50000 train_loss: 2.6520 train_time: 2.7m tok/s: 407266
+4000/50000 val_loss: 2.6932 (±0.0047) val_bpb: 1.5951 (±0.0028)
+4250/50000 val_loss: 2.6899 (±0.0047) val_bpb: 1.5931 (±0.0028)
+4500/50000 train_loss: 2.9515 train_time: 3.0m tok/s: 408371
+4500/50000 val_loss: 2.6933 (±0.0047) val_bpb: 1.5951 (±0.0028)
+4750/50000 val_loss: 2.6873 (±0.0048) val_bpb: 1.5915 (±0.0028)
+5000/50000 train_loss: 2.6720 train_time: 3.3m tok/s: 408523
+5000/50000 val_loss: 2.6819 (±0.0047) val_bpb: 1.5884 (±0.0028)
+5250/50000 val_loss: 2.6795 (±0.0047) val_bpb: 1.5869 (±0.0028)
+5500/50000 train_loss: 2.4308 train_time: 3.7m tok/s: 409287
+5500/50000 val_loss: 2.6707 (±0.0048) val_bpb: 1.5817 (±0.0028)
+5750/50000 val_loss: 2.6601 (±0.0047) val_bpb: 1.5754 (±0.0028)
+6000/50000 train_loss: 2.7828 train_time: 4.0m tok/s: 409893
+6000/50000 val_loss: 2.6520 (±0.0047) val_bpb: 1.5707 (±0.0028)
+6250/50000 val_loss: 2.6453 (±0.0047) val_bpb: 1.5667 (±0.0028)
+6500/50000 train_loss: 2.7182 train_time: 4.3m tok/s: 409766
+6500/50000 val_loss: 2.6364 (±0.0047) val_bpb: 1.5614 (±0.0028)
+6750/50000 val_loss: 2.6298 (±0.0047) val_bpb: 1.5575 (±0.0028)
+7000/50000 train_loss: 2.4377 train_time: 4.7m tok/s: 409020
+7000/50000 val_loss: 2.6260 (±0.0047) val_bpb: 1.5552 (±0.0028)
+7250/50000 val_loss: 2.6160 (±0.0047) val_bpb: 1.5494 (±0.0028)
+layer_loop:enabled step:7420 frac:0.500 encoder:[0, 1, 2, 3, 4, 5, 4] decoder:[5, 4, 5, 6, 7, 8, 9, 10]
+7500/50000 train_loss: 2.5186 train_time: 5.0m tok/s: 408746
+7500/50000 val_loss: 2.6117 (±0.0047) val_bpb: 1.5468 (±0.0028)
+7750/50000 val_loss: 2.6023 (±0.0048) val_bpb: 1.5413 (±0.0028)
+8000/50000 train_loss: 2.5122 train_time: 5.3m tok/s: 408521
+8000/50000 val_loss: 2.5913 (±0.0048) val_bpb: 1.5347 (±0.0028)
+8250/50000 val_loss: 2.5772 (±0.0047) val_bpb: 1.5264 (±0.0028)
+8500/50000 train_loss: 2.5839 train_time: 5.7m tok/s: 408253
+8500/50000 val_loss: 2.5702 (±0.0047) val_bpb: 1.5222 (±0.0028)
+8750/50000 val_loss: 2.5586 (±0.0048) val_bpb: 1.5153 (±0.0028)
+9000/50000 train_loss: 2.4405 train_time: 6.0m tok/s: 407586
+9000/50000 val_loss: 2.5547 (±0.0048) val_bpb: 1.5130 (±0.0028)
+9250/50000 val_loss: 2.5411 (±0.0047) val_bpb: 1.5050 (±0.0028)
+9500/50000 train_loss: 2.4440 train_time: 6.4m tok/s: 402585
+9500/50000 val_loss: 2.5247 (±0.0047) val_bpb: 1.4953 (±0.0028)
+9750/50000 val_loss: 2.5180 (±0.0047) val_bpb: 1.4913 (±0.0028)
+10000/50000 train_loss: 2.4685 train_time: 6.8m tok/s: 402542
+10000/50000 val_loss: 2.5031 (±0.0047) val_bpb: 1.4825 (±0.0028)
+10250/50000 val_loss: 2.4965 (±0.0047) val_bpb: 1.4786 (±0.0028)
+10500/50000 train_loss: 2.2750 train_time: 7.1m tok/s: 403471
+10500/50000 val_loss: 2.4829 (±0.0048) val_bpb: 1.4705 (±0.0028)
+10750/50000 val_loss: 2.4717 (±0.0047) val_bpb: 1.4639 (±0.0028)
+11000/50000 train_loss: 2.6001 train_time: 7.4m tok/s: 403356
+11000/50000 val_loss: 2.4613 (±0.0048) val_bpb: 1.4577 (±0.0028)
+11250/50000 val_loss: 2.4485 (±0.0047) val_bpb: 1.4501 (±0.0028)
+11500/50000 train_loss: 2.0781 train_time: 7.8m tok/s: 403809
+11500/50000 val_loss: 2.4335 (±0.0047) val_bpb: 1.4412 (±0.0028)
+11750/50000 val_loss: 2.4216 (±0.0048) val_bpb: 1.4342 (±0.0028)
+12000/50000 train_loss: 2.2423 train_time: 8.1m tok/s: 404129
+12000/50000 val_loss: 2.4052 (±0.0048) val_bpb: 1.4245 (±0.0028)
+12250/50000 val_loss: 2.3901 (±0.0048) val_bpb: 1.4156 (±0.0028)
+12500/50000 train_loss: 2.5063 train_time: 8.5m tok/s: 402724
+12500/50000 val_loss: 2.3723 (±0.0047) val_bpb: 1.4050 (±0.0028)
+12750/50000 val_loss: 2.3548 (±0.0047) val_bpb: 1.3947 (±0.0028)
+13000/50000 train_loss: 2.0660 train_time: 8.8m tok/s: 402864
+13000/50000 val_loss: 2.3369 (±0.0047) val_bpb: 1.3841 (±0.0028)
+13250/50000 val_loss: 2.3168 (±0.0047) val_bpb: 1.3722 (±0.0028)
+13500/50000 train_loss: 2.2543 train_time: 9.1m tok/s: 403334
+13500/50000 val_loss: 2.2976 (±0.0047) val_bpb: 1.3608 (±0.0028)
+13750/50000 val_loss: 2.2765 (±0.0047) val_bpb: 1.3483 (±0.0028)
+14000/50000 train_loss: 1.5302 train_time: 9.5m tok/s: 403754
+14000/50000 val_loss: 2.2565 (±0.0047) val_bpb: 1.3364 (±0.0028)
+14250/50000 val_loss: 2.2358 (±0.0047) val_bpb: 1.3242 (±0.0028)
+14500/50000 train_loss: 2.2583 train_time: 9.8m tok/s: 404138
+14500/50000 val_loss: 2.2173 (±0.0047) val_bpb: 1.3132 (±0.0028)
+14671/50000 val_loss: 2.2115 (±0.0047) val_bpb: 1.3098 (±0.0028)
+stopping_early: wallclock_cap train_time: 595003ms step: 14671/50000
+peak memory allocated: 1396 MiB reserved: 1424 MiB
+ema:applying EMA weights
+[phase] wrote resource record to /workspace/parameter-golf/results/X_flat_2048.phase.json
+Serialized model: 128086500 bytes
+Code size: 72923 bytes
+GPTQ:collecting Hessians from calibration data...
+GPTQ:collected 67 Hessians in 1.5s
+Quantized weights:
+  gptq (int6): blocks.attn.c_k.weight, blocks.attn.c_q.weight, blocks.attn.c_v.weight, blocks.attn.proj.weight, blocks.mlp.fc.weight, blocks.mlp.proj.weight
+  gptq (int8): tok_emb.weight
+  passthrough (float16): blocks.attn.q_gain, blocks.attn_scale, blocks.mlp_scale, blocks.resid_mix, skip_gates, skip_weights
+Serialized model quantized+brotli: 13786021 bytes
+Total submission size quantized+brotli: 13858944 bytes
+/workspace/parameter-golf/train_gpt_v1.py:1136: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  quant_state = torch.load(
+/workspace/parameter-golf/train_gpt_v1.py:1136: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  quant_state = torch.load(
+/workspace/parameter-golf/train_gpt_v1.py:1136: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  quant_state = torch.load(
+/workspace/parameter-golf/train_gpt_v1.py:1136: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  quant_state = torch.load(
+/workspace/parameter-golf/train_gpt_v1.py:1136: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  quant_state = torch.load(
+/workspace/parameter-golf/train_gpt_v1.py:1136: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  quant_state = torch.load(
+/workspace/parameter-golf/train_gpt_v1.py:1136: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  quant_state = torch.load(
+/workspace/parameter-golf/train_gpt_v1.py:1136: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  quant_state = torch.load(
+quantized_smallval val_loss:2.216354 (±0.00471) val_bpb:1.312650 (±0.00279) eval_time:66834ms
+quantized_smallval val_loss:2.216354 (±0.00471) val_bpb:1.312650 (±0.00279) eval_time:66834ms

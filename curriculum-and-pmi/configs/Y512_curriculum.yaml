@@ -1,0 +1,67 @@
+# Variant Y' (512 → 2048): same as Y256_curriculum but phase-0 seq_len is 512.
+# Less-aggressive curriculum; phase 0 features should transfer easier.
+
+run_id: Y512_curriculum
+description: |
+  Phase 0: 5 min at sequence length 512. Phase 1: 5 min at sequence length 2048.
+  Otherwise identical to Y256_curriculum. Comparison point to see whether the
+  curriculum effect is monotonic in phase-0 sequence length.
+nproc_per_node: 8
+timeout_s: 1800
+
+phase0:
+  iterations: 50000
+  max_wallclock_s: 300
+  env:
+    NUM_LAYERS: 11
+    NUM_LOOPS: 2
+    LOOP_START: 4
+    LOOP_END: 5
+    TRAIN_BATCH_TOKENS: 16384
+    VAL_LOSS_EVERY: 500
+    VAL_BATCH_TOKENS: 32768
+    TRAIN_SEQ_LEN: 512
+    EVAL_SEQ_LEN: 512        # MATCHES train_seq_len → no torch.compile recompile thrash
+    VOCAB_SIZE: 1024
+    EMBEDDING_DIM: 512
+    PMI_INIT: 0
+    PARALLEL_RESIDUAL_START: 99
+    QK_GAIN_INIT: 5.0
+    GPTQ_RESERVE_SECONDS: 1
+    SLIDING_WINDOW_ENABLED: 0
+    XSA_LAST_N: 11
+    SKIP_GATES_ENABLED: 1
+    WARMUP_STEPS: 20
+    ENABLE_LOOPING_AT: 2.0
+    FAST_EVAL_MODE: 1
+
+transition:
+  freeze_first_layers: 0
+  freeze_tok_emb: 0
+  quantize_bits: 0
+  new_block_init: default
+
+phase1:
+  iterations: 50000
+  max_wallclock_s: 300
+  env:
+    NUM_LAYERS: 11
+    NUM_LOOPS: 2
+    LOOP_START: 4
+    LOOP_END: 5
+    TRAIN_BATCH_TOKENS: 16384
+    VAL_LOSS_EVERY: 250
+    VAL_BATCH_TOKENS: 32768
+    TRAIN_SEQ_LEN: 2048
+    EVAL_SEQ_LEN: 2048
+    VOCAB_SIZE: 1024
+    EMBEDDING_DIM: 512
+    PMI_INIT: 0
+    PARALLEL_RESIDUAL_START: 99
+    QK_GAIN_INIT: 5.0
+    GPTQ_RESERVE_SECONDS: 5
+    SLIDING_WINDOW_ENABLED: 0
+    XSA_LAST_N: 11
+    SKIP_GATES_ENABLED: 1
+    ENABLE_LOOPING_AT: 0.0
+    FAST_EVAL_MODE: 1

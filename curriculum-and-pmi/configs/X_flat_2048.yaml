@@ -1,0 +1,35 @@
+# Variant X: flat baseline. 11-layer transformer at sequence length 2048
+# throughout, full 10-minute training budget on 8xH100 + flash_attn_3.
+# This is the leaderboard recipe (matches clarkkev's PR #1394 base configuration
+# minus a few late-stage hyperparameter tweaks).
+#
+# Reference point for the curriculum experiments. FAST_EVAL_MODE=1 to skip
+# slow eval passes; we'll use the small-batch val numbers (with SE) for
+# comparison against the curriculum variants.
+
+run_id: X_flat_2048
+description: |
+  Flat 10-minute training of standard 11-layer / sequence-2048 architecture on
+  8xH100 + flash_attn_3 + sp1024 (we kept sp1024 for cheaper turnaround; the
+  comparison should generalize to sp8192). Depth recurrence activates at 50%
+  wallclock per the standard schedule.
+nproc_per_node: 8
+timeout_s: 1800
+
+env:
+  ITERATIONS: 5000
+  TRAIN_BATCH_TOKENS: 16384  # 2048 * 8 = matches per-step total tokens of leaderboard
+  VAL_LOSS_EVERY: 250
+  VAL_BATCH_TOKENS: 32768    # 16 windows of 2048 each → SE on 16 samples
+  TRAIN_SEQ_LEN: 2048
+  EVAL_SEQ_LEN: 2048
+  VOCAB_SIZE: 1024
+  EMBEDDING_DIM: 512
+  PMI_INIT: 0
+  PARALLEL_RESIDUAL_START: 99
+  QK_GAIN_INIT: 5.0
+  GPTQ_RESERVE_SECONDS: 5
+  MAX_WALLCLOCK_SECONDS: 600     # T-10min (full competition budget)
+  FAST_EVAL_MODE: 1
+  SLIDING_WINDOW_ENABLED: 0
+  PHASE_NAME: flat

@@ -1,0 +1,71 @@
+# Variant Y (256 → 2048): same architecture both phases, only sequence length
+# changes at the boundary. 5 minutes at seq=256 (no looping yet), then 5 minutes
+# at seq=2048 (looping active from start of phase 1).
+#
+# Tests the curriculum hypothesis at the dramatic 8× sequence-length ratio.
+
+run_id: Y256_curriculum
+description: |
+  Phase 0: 5 minutes at sequence length 256, full 11-layer architecture, no
+  depth recurrence. Phase 1: 5 minutes at sequence length 2048, depth recurrence
+  active from start. Same architecture in both phases (so state-dict load is
+  100%-matched — no skip-weights mismatch).
+nproc_per_node: 8
+timeout_s: 1800
+
+phase0:
+  iterations: 50000          # high; will cap on wallclock
+  max_wallclock_s: 300       # 5 minutes
+  env:
+    NUM_LAYERS: 11
+    NUM_LOOPS: 2
+    LOOP_START: 4
+    LOOP_END: 5
+    TRAIN_BATCH_TOKENS: 16384
+    VAL_LOSS_EVERY: 500       # lower to reduce eval cost in phase 0
+    VAL_BATCH_TOKENS: 32768
+    TRAIN_SEQ_LEN: 256       # short window
+    EVAL_SEQ_LEN: 256        # MATCHES train_seq_len → no torch.compile recompile thrash
+    VOCAB_SIZE: 1024
+    EMBEDDING_DIM: 512
+    PMI_INIT: 0
+    PARALLEL_RESIDUAL_START: 99
+    QK_GAIN_INIT: 5.0
+    GPTQ_RESERVE_SECONDS: 1
+    SLIDING_WINDOW_ENABLED: 0
+    XSA_LAST_N: 11
+    SKIP_GATES_ENABLED: 1
+    WARMUP_STEPS: 20
+    ENABLE_LOOPING_AT: 2.0   # never; phase 1 will activate looping
+    FAST_EVAL_MODE: 1
+
+transition:
+  freeze_first_layers: 0     # NO freeze — same-arch curriculum, no need
+  freeze_tok_emb: 0
+  quantize_bits: 0
+  new_block_init: default
+
+phase1:
+  iterations: 50000
+  max_wallclock_s: 300       # 5 minutes
+  env:
+    NUM_LAYERS: 11
+    NUM_LOOPS: 2
+    LOOP_START: 4
+    LOOP_END: 5
+    TRAIN_BATCH_TOKENS: 16384
+    VAL_LOSS_EVERY: 250
+    VAL_BATCH_TOKENS: 32768
+    TRAIN_SEQ_LEN: 2048
+    EVAL_SEQ_LEN: 2048
+    VOCAB_SIZE: 1024
+    EMBEDDING_DIM: 512
+    PMI_INIT: 0
+    PARALLEL_RESIDUAL_START: 99
+    QK_GAIN_INIT: 5.0
+    GPTQ_RESERVE_SECONDS: 5
+    SLIDING_WINDOW_ENABLED: 0
+    XSA_LAST_N: 11
+    SKIP_GATES_ENABLED: 1
+    ENABLE_LOOPING_AT: 0.0   # immediate; phase 1 starts with looping on
+    FAST_EVAL_MODE: 1

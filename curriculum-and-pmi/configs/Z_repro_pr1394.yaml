@@ -1,0 +1,66 @@
+# Z (reproduction): clarkkev's PR #1394 recipe at sp8192 on 8xA100 SDPA.
+# Target: ~1.0856 BPB on the leaderboard, but on A100 SDPA we'll be 0.05-0.10 BPB
+# higher because SDPA is slower than flash_attn_3 so we get fewer steps in the
+# 10-min budget. If we land in the 1.10-1.15 band, the pipeline is validated.
+
+run_id: Z_repro_pr1394
+description: |
+  Leaderboard PR #1394 recipe reproduced on 8xA100 SDPA + sp8192.
+  Full clarkkev base stack: SP8192, GPTQ-on-embeddings + SDClip, MuonEq-R,
+  depth recurrence, U-Net skips, all the hyperparameters from clarkkev's #1394.
+  No TTT (PR #1394 doesn't use it). Validates pipeline reproduction.
+nproc_per_node: 8
+timeout_s: 1800
+
+env:
+  ITERATIONS: 50000
+  TRAIN_BATCH_TOKENS: 786432   # 2048 * 48 * 8 — clarkkev's #1394 batch size
+  VAL_LOSS_EVERY: 500          # less often for production scale
+  VAL_BATCH_TOKENS: 65536      # 32 windows of 2048 → tighter SE
+  TRAIN_SEQ_LEN: 2048
+  EVAL_SEQ_LEN: 2048
+  VOCAB_SIZE: 8192             # sp8192 — leaderboard standard
+  EMBEDDING_DIM: 512
+  PMI_INIT: 0
+  PARALLEL_RESIDUAL_START: 99  # PR #1394 doesn't use parallel residuals
+  QK_GAIN_INIT: 4.0            # PR #1394 uses 4.0 (we changed default to 5.0; explicitly set)
+  GPTQ_RESERVE_SECONDS: 12     # clarkkev's value
+  MAX_WALLCLOCK_SECONDS: 600
+  FAST_EVAL_MODE: 1
+  SLIDING_WINDOW_ENABLED: 0
+  PHASE_NAME: repro
+
+  # Optimizer hyperparameters from PR #1394
+  MUON_WD: 0.085
+  EMBED_WD: 0.085
+  ADAM_WD: 0.02
+  EMBED_LR: 0.6
+  HEAD_LR: 0.008
+  TIED_EMBED_LR: 0.03
+  MATRIX_LR: 0.02
+  SCALAR_LR: 0.02
+  MUON_MOMENTUM: 0.99
+  MUON_BETA2: 0.95
+  MUON_BACKEND_STEPS: 5
+  MUON_ROW_NORMALIZE: 1
+  WARMDOWN_FRAC: 0.667
+  EMA_DECAY: 0.997
+
+  # Quantization
+  MATRIX_BITS: 6
+  EMBED_BITS: 8
+  MATRIX_CLIP_SIGMAS: 12.85
+  EMBED_CLIP_SIGMAS: 20.0
+  COMPRESSOR: brotli
+
+  # Architecture details that diverge from defaults
+  XSA_LAST_N: 11
+  SKIP_GATES_ENABLED: 1
+  TIE_EMBEDDINGS: 1
+  LOGIT_SOFTCAP: 30.0
+  ROPE_DIMS: 16
+  LN_SCALE: 1
+  NUM_LOOPS: 2
+  LOOP_START: 4
+  LOOP_END: 5
+  ENABLE_LOOPING_AT: 0.5

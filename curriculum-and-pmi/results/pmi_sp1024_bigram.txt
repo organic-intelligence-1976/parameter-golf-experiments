@@ -1,0 +1,36 @@
+vocab V = 1024
+loaded 100,000,000 tokens from fineweb_train_000000.bin
+bigram counts in 0.5s; nnz/1048576 = 320,432 / 1048576 (30.56%)
+eigh in 0.1s; lam range [-8985.398, 2794.157]
+||PMI_sym||_F^2 = 103367783.146  (= sum lam_i^2 = 103367783.146)
+
+rho_1^low-rank(d) -- fraction of ||PMI_sym||_F^2 captured by top-d eigenpairs:
+      d       rho    positive eigs in top-d
+      4    0.9035           2 / 4
+      8    0.9288           5 / 8
+     16    0.9370           8 / 16
+     32    0.9453          15 / 32
+     48    0.9506          24 / 48
+     64    0.9550          33 / 64
+     96    0.9621          50 / 96
+    128    0.9679          67 / 128
+    192    0.9771          99 / 192
+    256    0.9839         131 / 256
+    384    0.9927         194 / 384
+    512    0.9972         258 / 512
+    768    0.9999         386 / 768
+   1023    1.0000         507 / 1023
+
+d* at thresholds tau:
+  tau=0.80: d* =     2  (rho = 0.8566)
+  tau=0.90: d* =     4  (rho = 0.9035)
+  tau=0.95: d* =    46  (rho = 0.9501)
+  tau=0.99: d* =   336  (rho = 0.9900)
+
+byte budget @ V=1024 for tied W_out at d*:
+  full V*d_model for d_model=512:  0.393 MB at int6
+  tau=0.90: d*=   4  saving  99.2% on output head
+  tau=0.95: d*=  46  saving  91.0% on output head
+  tau=0.99: d*= 336  saving  34.4% on output head
+
+total time: 0.6s
